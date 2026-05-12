@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="32dp"
+    android:background="#2196F3">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Помощь рядом"
+        android:textSize="32sp"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:layout_gravity="center"
+        android:layout_marginTop="80dp"
+        android:layout_marginBottom="60dp"/>
+
+    <Button
+        android:id="@+id/btnBlind"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Незрячий пользователь"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:backgroundTint="#FF9800"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnVolunteer"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Волонтер"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:backgroundTint="#4CAF50"
+        android:layout_marginBottom="40dp"/>
+
+    <Button
+        android:id="@+id/btnVoiceCommand"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="🎤 Голосовая команда"
+        android:textSize="16sp"
+        android:backgroundTint="#9C27B0"/>
+
+</LinearLayout>

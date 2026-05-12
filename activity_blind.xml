@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#FF5722">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Режим незрячего"
+        android:textSize="28sp"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:layout_gravity="center"
+        android:layout_marginTop="40dp"
+        android:layout_marginBottom="60dp"/>
+
+    <Button
+        android:id="@+id/btnSos"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:text="🚨 SOS\n(Экстренная помощь)"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:backgroundTint="#D32F2F"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"/>
+
+    <Button
+        android:id="@+id/btnCallVolunteer"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="📞 Позвонить волонтеру"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#4CAF50"
+        android:layout_marginBottom="20dp"/>
+
+    <Button
+        android:id="@+id/btnVoiceHelp"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="🎤 Голосовая помощь"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#9C27B0"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="💡 Подсказка: Дважды коснитесь экрана для голосового управления"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:layout_marginTop="40dp"
+        android:layout_gravity="center"
+        android:gravity="center"/>
+
+</LinearLayout>

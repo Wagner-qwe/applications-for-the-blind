@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Помощь рядом | Живой градиент</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ---- ОСНОВНОЙ ГРАДИЕНТНЫЙ ФОН С АНИМАЦИЕЙ ---- */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(125deg, #ff7e5e, #feb47b, #86a8e7, #b06ab3, #ff6a88);
+            background-size: 400% 400%;
+            animation: gradientFlow 16s ease infinite;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            padding: 20px;
+            color: white;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%;}
+            50% { background-position: 100% 50%;}
+            100% { background-position: 0% 50%;}
+        }
+
+        /* контейнер со стеклянным эффектом */
+        .glass-container {
+            max-width: 580px;
+            margin: 0 auto;
+            backdrop-filter: blur(2px);
+        }
+
+        /* экраны с плавным появлением */
+        .screen {
+            display: none;
+            animation: fadeUp 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* стильный заголовок с подложкой */
+        .glow-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: -0.5px;
+            background: rgba(255,255,245,0.2);
+            backdrop-filter: blur(18px);
+            border-radius: 90px;
+            padding: 18px 10px;
+            margin-bottom: 36px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,250,210,0.5);
+            color: white;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        /* кнопки — стеклянные, яркие */
+        .btn {
+            width: 100%;
+            padding: 20px;
+            margin: 14px 0;
+            font-size: 1.35rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(20, 25, 45, 0.55);
+            backdrop-filter: blur(20px);
+            color: white;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,200,0.45);
+        }
+        .btn:active { transform: scale(0.97); background: rgba(60,70,100,0.7);}
+
+        .btn-blind {
+            background: linear-gradient(95deg, #ff9966, #ff5e62);
+            box-shadow: 0 10px 25px rgba(255,94,98,0.4);
+        }
+        .btn-volunteer {
+            background: linear-gradient(95deg, #11998e, #38ef7d);
+            box-shadow: 0 10px 25px rgba(56,239,125,0.3);
+        }
+        .btn-sos {
+            background: linear-gradient(95deg, #e52d27, #b31217);
+            font-size: 2rem;
+            padding: 36px;
+            animation: softPulse 1.6s infinite;
+            border: 1px solid rgba(255,200,100,0.8);
+        }
+        @keyframes softPulse {
+            0% { transform: scale(1); box-shadow: 0 12px 30px rgba(227,27,35,0.5);}
+            50% { transform: scale(1.02); box-shadow: 0 20px 40px rgba(255,80,80,0.7);}
+        }
+
+        /* секции */
+        .section-caption {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 28px 0 14px 16px;
+            border-left: 7px solid #FFE6A3;
+            padding-left: 16px;
+            text-shadow: 0 1px 2px black;
+        }
+
+        /* карточки волонтёров — стеклянные */
+        .volunteer-card {
+            background: rgba(255,255,245,0.12);
+            backdrop-filter: blur(18px);
+            border-radius: 70px;
+            padding: 14px 22px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255,235,170,0.5);
+        }
+        .volunteer-info {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        .call-pulse-btn {
+            background: linear-gradient(115deg, #f7971e, #ffd200);
+            border: none;
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #1f2a3e;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* карточка запроса */
+        .request-card {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 20px;
+            margin: 18px 0;
+            border: 1px solid #ffda88aa;
+        }
+        .accept-button {
+            background: #11998e;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 14px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* окно звонка — стильное */
+        .call-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(32px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+        .call-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .call-card {
+            background: rgba(20, 25, 45, 0.75);
+            backdrop-filter: blur(36px);
+            width: 86%;
+            max-width: 350px;
+            border-radius: 80px;
+            padding: 36px 20px 40px;
+            text-align: center;
+            border: 2px solid rgba(255,220,130,0.9);
+            animation: glowModal 0.35s ease;
+        }
+        @keyframes glowModal {
+            from { transform: scale(0.92); opacity: 0;}
+            to { transform: scale(1); opacity: 1;}
+        }
+        .call-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        .call-number {
+            font-size: 1.3rem;
+            background: #000000aa;
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+        }
+        .call-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 28px;
+        }
+        .btn-call-action {
+            background: #2E7D32;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            flex:1;
+        }
+        .btn-cancel {
+            background: #5a6e7c;
+            border: none;
+            border-radius: 60px;
+            flex:1;
+        }
+        .empty-glass {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255,255,245,0.08);
+            border-radius: 70px;
+        }
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        input {
+            background: rgba(255,255,240,0.95);
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            outline: none;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div class="glass-container">
+    <!-- ВЫБОР РОЛИ -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="glow-title">🤝 ПОМОЩЬ РЯДОМ</div>
+        <button class="btn btn-blind" onclick="selectUser('blind')">👁️ Незрячий пользователь</button>
+        <button class="btn btn-volunteer" onclick="selectUser('volunteer')">💚 Волонтёр</button>
+        <div style="text-align:center; margin-top:28px; opacity:0.8;">✨ двойной тап → голос / SOS</div>
+    </div>
+
+    <!-- НЕЗРЯЧИЙ -->
+    <div id="blindScreen" class="screen">
+        <div class="glow-title">🆘 SOS-ПОМОЩЬ</div>
+        <button class="btn btn-sos" onclick="sendSOS()">🚨 SOS</button>
+        <div class="section-caption">📞 Волонтёры</div>
+        <div id="blindVolunteerList">Загрузка...</div>
+        <button class="btn" style="background:#8E5EAE;" onclick="startVoiceCommand()">🎤 Голосовая команда</button>
+        <button class="btn" style="background:#3A4A5A;" onclick="goBack()">← Назад</button>
+    </div>
+
+    <!-- ВОЛОНТЁР -->
+    <div id="volunteerScreen" class="screen">
+        <div class="glow-title">💚 ВОЛОНТЁРСТВО</div>
+        <div class="section-caption">🆘 Активные вызовы</div>
+        <button class="btn" style="padding:12px; background:#2266AA;" onclick="loadRequests()">🔄 Обновить</button>
+        <div id="requestsList">Загрузка...</div>
+        <div class="section-caption">🌟 Волонтёрский круг</div>
+        <div id="volunteerListForCall"></div>
+        <div class="flex-row">
+            <input type="text" id="newName" placeholder="Имя">
+            <input type="tel" id="newPhone" placeholder="+7 999 123-45-67">
+            <button style="background:#FFB347; border-radius:60px; padding:0 20px; font-weight:bold;" onclick="addVolunteer()">➕</button>
+        </div>
+        <button class="btn" style="background:#3A4A5A;" onclick="goBack()">← Назад</button>
+    </div>
+</div>
+
+<!-- КРАСИВОЕ ОКНО ЗВОНКА -->
+<div id="callModal" class="call-modal">
+    <div class="call-card">
+        <div style="font-size:3.4rem;">📞✨</div>
+        <div class="call-name" id="callName">Анна</div>
+        <div class="call-number" id="callNumber">+7 999 123-45-67</div>
+        <div class="call-buttons">
+            <button class="btn-call-action" id="realCallBtn">Позвонить</button>
+            <button class="btn-cancel" id="cancelCallBtn">Отмена</button>
+        </div>
+        <div style="font-size:0.7rem; margin-top:20px;">🔊 голос объявит номер вслух</div>
+    </div>
+</div>
+
+<script>
+    let volunteers = [];
+    let helpRequests = [];
+    let currentUser = null;
+    let recognition = null;
+
+    function loadStorage() {
+        let v = localStorage.getItem("color_volunteers");
+        if(v) volunteers = JSON.parse(v);
+        else volunteers = [
+            { name: "Анастасия", phone: "+79161234567" },
+            { name: "Евгений", phone: "+79269876543" }
+        ];
+        let r = localStorage.getItem("color_requests");
+        if(r) helpRequests = JSON.parse(r);
+        else helpRequests = [];
+    }
+    function saveVolunteers() { localStorage.setItem("color_volunteers", JSON.stringify(volunteers)); }
+    function saveRequests() { localStorage.setItem("color_requests", JSON.stringify(helpRequests)); }
+
+    function speak(t) {
+        if(window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+            let u = new SpeechSynthesisUtterance(t);
+            u.lang = "ru-RU";
+            u.rate = 0.9;
+            window.speechSynthesis.speak(u);
+        }
+    }
+
+    let pendingCall = null;
+    function showCallModal(name, phone) {
+        pendingCall = { name, phone };
+        document.getElementById("callName").innerHTML = name;
+        document.getElementById("callNumber").innerHTML = phone;
+        document.getElementById("callModal").classList.add("active");
+        speak(`Звонок волонтёру ${name}, номер ${phone}`);
+    }
+    function hideModal() { document.getElementById("callModal").classList.remove("active"); }
+    function makeRealCall() {
+        if(pendingCall && pendingCall.phone) window.location.href = "tel:" + pendingCall.phone.replace(/\D/g,'');
+        hideModal();
+    }
+
+    function renderBlindVolunteers() {
+        let container = document.getElementById("blindVolunteerList");
+        if(!container) return;
+        if(volunteers.length === 0) { container.innerHTML = "<div class='empty-glass'>Нет волонтёров</div>"; return; }
+        let html = "";
+        volunteers.forEach(v => {
+            html += `<div class="volunteer-card">
+                        <span class="volunteer-info">👤 ${v.name}<br>📞 ${v.phone}</span>
+                        <button class="call-pulse-btn" onclick="showCallModal('${v.name}','${v.phone}')">Позвонить</button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+    }
+    function renderVolunteerCallList() {
+        let container = document.getElementById("volunteerListForCall");
+        if(!container) return;
+        if(volunteers.length === 0) { container.innerHTML = "<div class='empty-glass'>➕ Добавьте волонтёров</div>"; return; }
+        let html = "";
+        volunteers.forEach(v => {
+            html += `<div class="volunteer-card">
+                        <span class="volunteer-info">👤 ${v.name}<br>📞 ${v.phone}</span>
+                        <button class="call-pulse-btn" onclick="showCallModal('${v.name}','${v.phone}')">Позвонить</button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function addVolunteer() {
+        let name = document.getElementById("newName")?.value.trim();
+        let phone = document.getElementById("newPhone")?.value.trim();
+        if(!name || !phone) return;
+        if(!phone.startsWith("+")) phone = "+" + phone.replace(/\D/g,'');
+        volunteers.push({ name, phone });
+        saveVolunteers();
+        renderBlindVolunteers();
+        renderVolunteerCallList();
+        speak(`Волонтёр ${name} добавлен`);
+    }
+
+    function sendSOS() {
+        let userName = "Пользователь_" + Math.floor(Math.random()*1000);
+        let userPhone = prompt("Ваш номер для волонтёров:", "+7");
+        if(!userPhone || userPhone.length < 6) return;
+        let address = "📍 геоданные не загружены";
+        if('geolocation' in navigator) {
+            navigator.geolocation.getCurrentPosition(p => {
+                address = `📍 ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`;
+                createRequest(userName, address, userPhone);
+            }, ()=> createRequest(userName, address, userPhone));
+        } else createRequest(userName, address, userPhone);
+    }
+
+    function createRequest(name, addr, phone) {
+        let newReq = { id: Date.now(), name, address: addr, time: new Date().toLocaleTimeString(), phone, status:"active" };
+        helpRequests.unshift(newReq);
+        saveRequests();
+        speak("Сигнал SOS отправлен волонтёрам");
+        alert("🆘 SOS отправлен! Волонтёры получат ваш номер.");
+        if(currentUser === 'volunteer') loadRequests();
+    }
+
+    function loadRequests() {
+        let container = document.getElementById("requestsList");
+        let active = helpRequests.filter(r => r.status === "active");
+        if(!container) return;
+        if(active.length === 0) { container.innerHTML = "<div class='empty-glass'>✅ Нет активных вызовов</div>"; return; }
+        let html = "";
+        active.forEach(r => {
+            html += `<div class="request-card">
+                        <div style="font-weight:800; font-size:1.2rem;">🚨 ВЫЗОВ ПОМОЩИ</div>
+                        <div>👤 ${r.name}</div>
+                        <div>📍 ${r.address}</div>
+                        <div>📞 ${r.phone}</div>
+                        <button class="accept-button" onclick="acceptRequest(${r.id})">✅ Принять запрос</button>
+                    </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function acceptRequest(id) {
+        let idx = helpRequests.findIndex(r => r.id === id && r.status === "active");
+        if(idx === -1) return;
+        let req = helpRequests[idx];
+        req.status = "accepted";
+        saveRequests();
+        speak(`Вы приняли запрос от ${req.name}. Телефон: ${req.phone}`);
+        alert(`✅ Запрос принят!\nПользователь: ${req.name}\nТелефон: ${req.phone}`);
+        if(confirm("📞 Позвонить пользователю сейчас?")) showCallModal(req.name, req.phone);
+        loadRequests();
+    }
+
+    function selectUser(type) {
+        currentUser = type;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        if(type === 'blind') {
+            document.getElementById('blindScreen').classList.add('active');
+            renderBlindVolunteers();
+            speak("Режим незрячего. Нажмите SOS или выберите волонтёра");
+        } else {
+            document.getElementById('volunteerScreen').classList.add('active');
+            renderVolunteerCallList();
+            loadRequests();
+            speak("Режим волонтёра. Вы можете помочь");
+        }
+    }
+
+    function goBack() {
+        currentUser = null;
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('welcomeScreen').classList.add('active');
+        speak("Главное меню");
+    }
+
+    function startVoiceCommand() {
+        if(!recognition) { speak("Голос не поддерживается"); return; }
+        speak("Слушаю. Скажите SOS");
+        recognition.onresult = (e) => {
+            let cmd = e.results[0][0].transcript.toLowerCase();
+            if(cmd.includes("sos")) sendSOS();
+            else if(cmd.includes("волонтёр") && volunteers.length) showCallModal(volunteers[0].name, volunteers[0].phone);
+            else speak("Не распознано, повторите");
+        };
+        recognition.start();
+    }
+
+    if('webkitSpeechRecognition' in window) {
+        recognition = new (window.webkitSpeechRecognition || window.SpeechRecognition)();
+        recognition.lang = "ru-RU";
+    }
+
+    document.getElementById("realCallBtn")?.addEventListener("click", makeRealCall);
+    document.getElementById("cancelCallBtn")?.addEventListener("click", hideModal);
+
+    loadStorage();
+    saveVolunteers();
+    saveRequests();
+</script>
+</body>
+</html>
